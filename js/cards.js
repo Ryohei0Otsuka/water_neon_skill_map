@@ -1,4 +1,4 @@
-import { groups } from "./data.js";
+import { groups } from "./data.js?v=20261226-r2";
 
 function element(tag, className, text) {
   const node = document.createElement(tag);

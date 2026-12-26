@@ -1,4 +1,4 @@
-import { createCardRenderer } from "./cards.js";
+import { createCardRenderer } from "./cards.js?v=20261226-r2";
 
 let THREE = null;
 const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");

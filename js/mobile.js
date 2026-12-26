@@ -1,4 +1,4 @@
-import { createCardRenderer } from "./cards.js";
+import { createCardRenderer } from "./cards.js?v=20261226-r2";
 
 const { renderCards, closeCards } = createCardRenderer({ mobile: true });
 
