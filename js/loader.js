@@ -1,4 +1,4 @@
-const mobileQuery = window.matchMedia("(max-width: 900px)");
+const mobileQuery = window.matchMedia("(max-width: 1100px)");
 
 async function loadApp() {
   if (mobileQuery.matches) {
