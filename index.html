@@ -8,7 +8,7 @@
 
   <meta
     name="description"
-    content="見えにくい業務の流れ・判断点・認識のズレを整理し、小さな仕組みやプロトタイプへ変える過程を可視化したインタラクティブLPポートフォリオ。"
+    content="課題の検知から構造化、業務改善、実装・検証まで。2026年の実務経験と個人開発をまとめたインタラクティブポートフォリオ。"
   />
 
   <meta name="theme-color" content="#020713" />
@@ -25,7 +25,7 @@
   <meta property="og:image" content="./assets/screenshot-pc.png" />
 
   <link rel="stylesheet" href="./css/style.css" />
-  <link rel="stylesheet" href="./css/mobile.css" media="(max-width: 900px)" />
+  <link rel="stylesheet" href="./css/mobile.css" media="(max-width: 1100px)" />
 </head>
 <body>
   <main class="stage">
@@ -144,13 +144,12 @@
           </div>
         </div>
 
-        <aside class="detail-pop" id="detail-pop">
+        <aside class="detail-pop" id="detail-pop" aria-hidden="true" aria-live="polite">
           <h3 id="detail-title">Node</h3>
           <p id="detail-text">Details</p>
           <a
             class="detail-link"
             id="detail-link"
-            href="#"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -161,17 +160,16 @@
 
       <aside class="side-panel" aria-label="Profile summary">
         <section class="panel-section">
-          <h2 class="panel-title">
-            <span>●</span>
-            Profile
-          </h2>
+          <h1 class="panel-title">
+            <span aria-hidden="true">●</span>
+            Water Neon 2026
+          </h1>
 
           <ul>
-            <li>未経験からIT領域へ転身</li>
-            <li>Web運用・改修、VBA / CSVツールを経験</li>
-            <li>既存コード調査、表示調整、データ整形に対応</li>
-            <li>見えにくい流れ・導線・判断点を整理</li>
-            <li>機密情報を扱わない業務PoCを試作</li>
+            <li>製品検査・不具合解析からITへ転身</li>
+            <li>Web運用・改修、IT運用監視</li>
+            <li>VBA・CSVによる効率化、脱ExcelのPoC</li>
+            <li>課題整理から開発・検証・改善へ</li>
           </ul>
         </section>
 
@@ -182,11 +180,10 @@
           </h2>
 
           <ul>
-            <li>違和感を、確認できる観点へ変える</li>
-            <li>具体名ではなく、流れ・役割・前提を見る</li>
-            <li>手順だけでなく、判断点と受け渡しを見る</li>
+            <li>違和感を確認観点・原因仮説に変える</li>
+            <li>流れ・役割・判断点・受け渡しを整理</li>
             <li>人の判断を残し、仕組みで補助する</li>
-            <li>小さく作り、見せて、会話の材料にする</li>
+            <li>実装後の検証、改善、引き継ぎを重視</li>
           </ul>
         </section>
 
@@ -197,11 +194,10 @@
           </h2>
 
           <ul>
-            <li>実務: WordPress / PHP / jQuery / VBA / CSV</li>
-            <li>UI: HTML / CSS / JavaScript / 既存コード調査</li>
-            <li>検証: React / Vite / TypeScript / DB連携</li>
-            <li>制作: 導線 / 体制 / 進行・認識 / 対応判断</li>
-            <li>強み: 検知 / 抽象化 / 構造化 / 確認観点化</li>
+            <li>実務：Web、VBA、GAS、ローコードPoC</li>
+            <li>個人開発：React / TypeScript / Python / DB</li>
+            <li>個人開発：Web・Android・通信基盤の検証</li>
+            <li>生成AIを開発支援に活用し、動作を検証</li>
           </ul>
         </section>
 
@@ -212,10 +208,9 @@
           </h2>
 
           <ul>
-            <li>HTML / CSS / JavaScript</li>
-            <li>Canvas API for water and ripple effects</li>
-            <li>Three.js for holographic globe visuals</li>
-            <li>Static deployment with GitHub Pages</li>
+            <li>Vanilla JavaScript / CSS / Canvas / Three.js</li>
+            <li>GitHub Pages / レスポンシブ表示</li>
+            <li><a class="profile-link" href="https://github.com/Ryohei0Otsuka" target="_blank" rel="noopener noreferrer">GitHub Profile ↗</a></li>
           </ul>
         </section>
       </aside>

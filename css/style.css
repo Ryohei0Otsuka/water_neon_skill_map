@@ -663,7 +663,7 @@ svg.lines {
   align-items: center;
 }
 
-@media (min-width: 901px) {
+@media (min-width: 1101px) {
   .cluster.problem .items,
   .cluster.tech .items {
     grid-column: 1;
@@ -1031,6 +1031,7 @@ svg.lines {
     0 0 34px rgba(178, 108, 255, 0.26),
     inset 0 0 18px rgba(178, 108, 255, 0.1);
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
   transform:
     translateX(86px)
@@ -1043,10 +1044,9 @@ svg.lines {
     filter 0.24s ease;
 }
 
-.github-card:hover .github-flyout,
-.github-card:focus-within .github-flyout,
 .github-card.active .github-flyout {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
   transform:
     translateX(0)
@@ -1084,6 +1084,9 @@ svg.lines {
   margin: 0;
   padding: 0;
   list-style: none;
+  max-height: min(44vh, 370px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .github-list a {
@@ -1204,7 +1207,8 @@ svg.lines {
 
 .side-panel {
   position: relative;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   padding: clamp(12px, 1.05vw, 16px) clamp(12px, 1.05vw, 16px);
   border: 1px solid var(--glass-border);
   border-radius: 22px;
@@ -1309,8 +1313,9 @@ svg.lines {
 .detail-pop {
   position: absolute;
   left: 50%;
-  top: 73.5%;
-  z-index: 30;
+  bottom: 9%;
+  top: auto;
+  z-index: 150;
   width: min(480px, 52%);
   min-height: 96px;
   padding: 15px 18px;
@@ -1331,6 +1336,7 @@ svg.lines {
 
 .detail-pop.visible {
   opacity: 1;
+  pointer-events: auto;
   transform: translateX(-50%) translateY(-6px);
 }
 
@@ -1509,8 +1515,9 @@ svg.lines {
   }
 
   .detail-pop {
-    top: 75%;
-    width: min(440px, 48%);
+    top: auto;
+    bottom: 2%;
+    width: min(440px, 55%);
   }
 
   .side-panel {
@@ -1609,4 +1616,44 @@ svg.lines {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
+}
+
+/* Shared card controls: preserve the visual shell, use native buttons. */
+.card-trigger {
+  position: relative;
+  z-index: 3;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: inherit;
+  gap: inherit;
+  align-items: center;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  border-radius: inherit;
+  background: transparent;
+  text-align: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.card-trigger:focus-visible {
+  outline: 2px solid var(--cyan-2);
+  outline-offset: 5px;
+}
+.evidence-label {
+  color: var(--cyan-2);
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.profile-link {
+  color: var(--cyan);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.detail-pop:not(.visible) { visibility: hidden; }
+.detail-pop.visible { visibility: visible; }
+.github-flyout[hidden],
+.mobile-card-detail[hidden] {
+  display: none !important;
 }

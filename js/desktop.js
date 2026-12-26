@@ -1,13 +1,7 @@
-import { groups } from "./data.js";
+import { createCardRenderer } from "./cards.js";
 
 let THREE = null;
-
-const containers = {
-  problem: document.getElementById("problem-items"),
-  work: document.getElementById("work-items"),
-  tech: document.getElementById("tech-items"),
-  projects: document.getElementById("project-items")
-};
+const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 const detailPop = document.getElementById("detail-pop");
 const detailTitle = document.getElementById("detail-title");
@@ -47,172 +41,28 @@ let lastAutoRipple = 0;
    DOM
 ========================= */
 
-function closeCards() {
-  document
-    .querySelectorAll(".skill-card, .project-card")
-    .forEach((card) => {
-      card.classList.remove("active");
-      card.setAttribute("aria-expanded", "false");
-    });
-
-  detailPop.classList.remove("visible");
-  detailLink.classList.remove("visible");
-  detailLink.removeAttribute("href");
-}
-
-function createBadge(text) {
-  if (!text) return null;
-
-  const badge = document.createElement("span");
-  badge.className = "badge";
-  badge.textContent = text;
-  return badge;
-}
-
-function createGithubFlyout(item) {
-  const flyout = document.createElement("div");
-  flyout.className = "github-flyout";
-
-  const title = document.createElement("p");
-  title.className = "github-flyout-title";
-  title.textContent = "SELECTED WORKS";
-
-  const list = document.createElement("ul");
-  list.className = "github-list";
-
-  item.works.forEach((work) => {
-    const li = document.createElement("li");
-    const link = document.createElement("a");
-
-    link.href = work.url;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-
-    link.addEventListener("click", (event) => {
-      event.stopPropagation();
-    });
-
-    const icon = document.createElement("span");
-    icon.className = "work-icon";
-    icon.textContent = work.icon;
-
-    const summary = document.createElement("span");
-    summary.className = "work-summary";
-
-    const name = document.createElement("span");
-    name.className = "work-name";
-    name.textContent = work.name;
-
-    const role = document.createElement("small");
-    role.className = "work-role";
-    role.textContent = work.role;
-
-    summary.appendChild(name);
-    summary.appendChild(role);
-
-    const external = document.createElement("span");
-    external.className = "external";
-    external.textContent = "↗";
-
-    link.appendChild(icon);
-    link.appendChild(summary);
-    link.appendChild(external);
-
-    li.appendChild(link);
-    list.appendChild(li);
-  });
-
-  flyout.appendChild(title);
-  flyout.appendChild(list);
-
-  return flyout;
-}
-
-function createCard(item, groupName) {
-  const card = document.createElement("div");
-  card.className = groupName === "projects" ? "project-card" : "skill-card";
-  card.setAttribute("role", "button");
-  card.setAttribute("tabindex", "0");
-  card.setAttribute("aria-expanded", "false");
-
-  if (item.type === "github") {
-    card.classList.add("github-card");
-  }
-
-  if (item.featured) {
-    card.classList.add("featured-card");
-  }
-
-  const icon = document.createElement("span");
-  icon.className = "card-icon";
-  icon.textContent = item.icon;
-
-  const name = document.createElement("span");
-  name.className = "card-name";
-  name.textContent = item.name;
-
-  const score = document.createElement("span");
-  score.className = "score";
-  score.textContent = String(item.score);
-
-  card.appendChild(icon);
-  card.appendChild(name);
-  card.appendChild(score);
-
-  const badge = createBadge(item.badge);
-  if (badge) card.appendChild(badge);
-
-  if (item.type === "github") {
-    card.appendChild(createGithubFlyout(item));
-  }
-
-  function activateCard(event) {
-    event.stopPropagation();
-
-    const isAlreadyActive = card.classList.contains("active");
-    closeCards();
-
-    if (isAlreadyActive) return;
-
-    card.classList.add("active");
-    card.setAttribute("aria-expanded", "true");
-
-    if (item.type === "github") {
-      detailPop.classList.remove("visible");
-      return;
-    }
-
-    detailTitle.textContent = groupName === "projects"
-      ? item.name
-      : `${item.name} / ${item.score}`;
+const { renderCards, closeCards } = createCardRenderer({
+  showDetail(item) {
+    detailTitle.textContent = item.name;
     detailText.textContent = item.detail;
 
     if (item.url) {
       detailLink.href = item.url;
+      detailLink.textContent = (item.linkLabel || "View repository") + " ↗";
       detailLink.classList.add("visible");
     }
-
     detailPop.classList.add("visible");
+    detailPop.setAttribute("aria-hidden", "false");
+  },
+  hideDetail() {
+    detailPop.classList.remove("visible");
+    detailPop.setAttribute("aria-hidden", "true");
+    detailLink.classList.remove("visible");
+    detailLink.removeAttribute("href");
   }
+});
 
-  card.addEventListener("click", activateCard);
-
-  card.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" || event.key === " ") {
-      activateCard(event);
-    }
-  });
-
-  return card;
-}
-
-function renderCards() {
-  Object.entries(groups).forEach(([groupName, items]) => {
-    items.forEach((item) => {
-      containers[groupName].appendChild(createCard(item, groupName));
-    });
-  });
-}
+detailPop.addEventListener("click", (event) => event.stopPropagation());
 
 /* =========================
    POINTER
@@ -220,6 +70,7 @@ function renderCards() {
 
 function initPointer() {
   mapArea.addEventListener("pointermove", (event) => {
+    if (motionQuery.matches) return;
     const rect = mapArea.getBoundingClientRect();
 
     pointer.x = event.clientX - rect.left;
@@ -245,7 +96,7 @@ function initPointer() {
   });
 
   window.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeCards();
+    if (event.key === "Escape") closeCards({ restoreFocus: true });
   });
 }
 
@@ -1052,6 +903,7 @@ function animateThreeGlobe(time = 0) {
 ========================= */
 
 function handleResize() {
+  if (motionQuery.matches) return;
   resizeCanvas();
   buildWaterScene();
   resizeThreeGlobe();
@@ -1060,6 +912,11 @@ function handleResize() {
 async function init() {
   renderCards();
   initPointer();
+
+  if (motionQuery.matches) {
+    globeWrap.classList.add("is-fallback");
+    return;
+  }
 
   resizeCanvas();
   buildWaterScene();
